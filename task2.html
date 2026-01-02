@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Генератор жартів (AJAX)</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background-color: #f0f0f0; }
+        #joke-box { 
+            background: white; padding: 20px; border-radius: 8px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin: 20px auto; max-width: 500px; 
+            font-size: 20px; color: #333; min-height: 50px; display: flex; align-items: center; justify-content: center;
+        }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <h1>😂 Випадковий жарт</h1>
+    
+    <div id="joke-box">Натисни кнопку, щоб завантажити жарт...</div>
+    
+    <button onclick="getJoke()">Отримати жарт</button>
+
+    <script>
+        function getJoke() {
+            // 1. Створюємо об'єкт запиту
+            var xhr = new XMLHttpRequest();
+
+            // 2. Налаштовуємо: метод GET, файл jokes.txt
+            xhr.open("GET", "jokes.txt", true);
+
+            // 3. Кажемо, що робити, коли прийде відповідь
+            xhr.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    
+                    // Отримуємо весь текст файлу
+                    var text = this.responseText;
+                    
+                    // Розбиваємо текст на масив (кожен новий рядок - окремий жарт)
+                    var jokesArray = text.split('\n');
+                    
+                    // Прибираємо пусті рядки (якщо раптом є)
+                    jokesArray = jokesArray.filter(function(line) {
+                        return line.trim() !== '';
+                    });
+
+                    // Вибираємо випадковий номер
+                    var randomIndex = Math.floor(Math.random() * jokesArray.length);
+                    
+                    // Виводимо жарт у div
+                    document.getElementById("joke-box").innerText = jokesArray[randomIndex];
+                }
+            };
+
+            // 4. Відправляємо запит
+            xhr.send();
+        }
+    </script>
+
+</body>
+</html>
